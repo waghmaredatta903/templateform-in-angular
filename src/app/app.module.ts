@@ -15,7 +15,7 @@ import { NgModule } from '@angular/core';
     AppRoutingModule,
     BrowserAnimationsModule,
     FormsModule,
-    NgModel
+    
     
   ],
   providers: [],
