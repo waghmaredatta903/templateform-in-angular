@@ -1,35 +1,95 @@
-
 <div class="container">
   <div class="row justify-content-center">
     <div class="col-md-8 col-lg-6">
-      <div class="card signup-card mt-5">
+      <div class="card signup-card mt-5" [ngClass]="{'form-error': signUpForm.submitted && signUpForm.invalid}">
         <h2 class="text-center signup-title">SignUp Form</h2>
         <form #signUpForm="ngForm" (ngSubmit)="onSingUp()">
           <div class="form-group">
             <label for="userName">UserName*</label>
-            <input minlength="5" required pattern="[A-Za-z]+" type="text" class="form-control" id="userName" name="userName" #userName="ngModel" ngModel>
+            <input minlength="5" required pattern="[A-Za-z]+" type="text" class="form-control" id="userName"   [ngClass]="{'border-danger': signUpForm.submitted && userName.invalid}"
+              name="userName" #userName="ngModel" ngModel>
             <strong class="text-danger" *ngIf="userName.touched && userName.hasError('required')">
               UserName is a required field.
             </strong>
-            <strong class="text-danger"*ngIf="userName.dirty && userName.hasError('minlength')">
-              Required length of the UserName should  be {{userName.errors?.['minlength'].requiredLength}}
+            <strong class="text-danger" *ngIf="userName.dirty && userName.hasError('minlength')">
+              Required length of the UserName should be {{userName.errors?.['minlength'].requiredLength}}
+            </strong>
+            <strong class="text-danger" *ngIf="userName.dirty && userName.hasError('pattern')">
+              Only alphabets are allowed.
             </strong>
           </div>
           <div class="form-group">
             <label for="email">Email*</label>
-            <input type="email" class="form-control" id="email" name="email" required pattern="[a-@-z-0]+" email #email="ngModel" ngModel>
-            <strong class="text-danger"*ngIf="email.touched && email.hasError('required')">
+            <input type="email" class="form-control" id="email" name="email" required email #email="ngModel" ngModel [ngClass]="{'border-danger': signUpForm.submitted && email.invalid}">
+            <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">
               Email is required.
             </strong>
-            <strong class="text-danger"*ngIf="email.touched && email.hasError('email')">
-              Enter a valid email.
-            </strong>
-            <strong class="text-danger"*ngIf="email.dirty && email.hasError('email')">
+            <strong class="text-danger" *ngIf="email.touched && email.hasError('email')">
               Enter a valid email.
             </strong>
           </div>
+          <div class="form-group">
+            <label for="password">Password*</label>
+            <input minlength="8" required type="password" class="form-control" id="password" name="password" [ngClass]="{'border-danger': signUpForm.submitted && password.invalid}"
+              #password="ngModel" ngModel>
+            <strong class="text-danger" *ngIf="password.touched && password.hasError('required')">
+              Password is required.
+            </strong>
+            <strong class="text-danger" *ngIf="password.dirty && password.hasError('minlength')">
+              Password must contain minimum 8 characters.
+            </strong>
+          </div>
+          <div class="form-group">
+            <label for="securityQuestion">Security Question*</label>
+            <select class="form-control" id="securityQuestion" name="securityQuestion" required
+              #securityQuestion="ngModel" ngModel [ngClass]="{'border-danger': signUpForm.submitted && securityQuestion.invalid}">
+              <option value="" disabled>Select Security Question</option>
+              <option value="nickname">What is your childhood nickname?</option>
+              <option value="teacher">Who was your favourite teacher?</option>
+              <option value="place">What is your favourite place?</option>
+            </select>
+            <strong class="text-danger" *ngIf="securityQuestion.touched && securityQuestion.hasError('required')">
+              Please select a security question.
+            </strong>
+          </div>
+          <div class="form-group">
+            <label for="securityAnswer">Security Answer*</label>
+            <input minlength="2" required type="text" class="form-control" id="securityAnswer" name="securityAnswer" [ngClass]="{'border-danger': signUpForm.submitted && securityAnswer.invalid}"
+              #securityAnswer="ngModel" ngModel>
+            <strong class="text-danger" *ngIf="securityAnswer.touched && securityAnswer.hasError('required')">
+              Security Answer is required.
+            </strong>
+            <strong class="text-danger" *ngIf="securityAnswer.dirty && securityAnswer.hasError('minlength')">
+              Minimum 2 characters required.
+            </strong>
+          </div>
+          <div class="form-group">
+            <label>Select*</label>
+            <div class="d-flex">
+              <div class="form-check mr-4">
+                <input type="radio" class="form-check-input" id="male" name="gender" value="Male" required ngModel>
+                <label class="form-check-label" for="male">Contact</label>
+              </div>
+              <div class="form-check mr-4">
+                <input type="radio" class="form-check-input" id="female" name="gender" value="Female" required ngModel>
+                <label class="form-check-label" for="female">Email</label>
+              </div>
+              <div class="form-check">
+                <input type="radio" class="form-check-input" id="other" name="gender" value="Other" required ngModel>
+                <label class="form-check-label" for="other">SMS</label>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-check">
+              <input type="checkbox" class="form-check-input" id="terms" name="terms" required ngModel>
+              <label class="form-check-label" for="terms">
+                I agree to the Terms & Conditions.
+              </label>
+            </div>
+          </div>
           <div class="text-center mt-4">
-            <button type="submit" class="signup-btn" [disabled]="signUpForm.invalid">
+            <button type="submit" class="signup-btn">
               Submit
             </button>
           </div>

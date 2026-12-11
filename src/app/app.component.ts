@@ -10,10 +10,12 @@ export class AppComponent implements OnInit {
   title = 'AngularFormTask';
   @ViewChild("signUpForm") signUpForm !: NgForm
 
-  onSingUp(){
-    console.log('hello')
-    console.log(this.signUpForm)
-  }
+ 
+
+onSingUp() {
+  console.log(this.signUpForm.value);
+}
+  
   ngOnInit(): void {
     // console.log('hello')
     // console.log(this.signUpForm)

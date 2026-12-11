@@ -78,3 +78,7 @@
   font-size: 12px;
   margin-top: 6px;
 }
+.form-error {
+  border: 2px solid red !important;
+  transition: 0.3s ease;
+}
